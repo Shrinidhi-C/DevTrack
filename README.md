@@ -105,9 +105,9 @@ _Add at least one success and one failure screenshot here._
 
 **Issue stores `reporter_id`; the Reporter does not store a list of issues.** This models the 1:many relationship the way a foreign key works: the "many" side holds the reference. It avoids keeping two JSON files in sync, so creating an issue only writes to `issues.json`, and a reporter's issues can be found by filtering on `reporter_id`. The view also checks that the referenced reporter exists before saving.
 
-## TEST SAMPLES (TESTED LOCALLY)
+### TEST SAMPLES (TESTED LOCALLY)
 
 ```curl -X POST 'http://127.0.0.1:8000/api/reporters/' -H 'Content-Type: application/json' -d '{"id":2,"name":"Ravi Kumar","email":"ravi@example.com","team":"frontend"}'```
 
-<img width="1139" height="751" alt="image" src="https://github.com/user-attachments/assets/4ec299c6-476d-4903-9d63-266a1c0ae9ff" />
+<img width="500" height="500" alt="image" src="https://github.com/user-attachments/assets/4ec299c6-476d-4903-9d63-266a1c0ae9ff" />
 
