@@ -93,19 +93,7 @@ Other 400 cases: invalid `status` / `priority`, non-integer `id`, malformed JSON
 
 ### Postman screenshots
 
-_Add at least one success and one failure screenshot here._
-
-## OOP design
-
-- `BaseEntity` (abstract): declares abstract `validate()` and provides a shared `to_dict()`.
-- `Reporter` and `Issue` inherit from `BaseEntity` and implement their own `validate()`.
-- `CriticalIssue` and `LowPriorityIssue` subclass `Issue` and override `describe()` (method overriding). `POST /api/issues/` picks the class by `priority` (medium/high use the base `Issue`), calls `validate()`, then returns `to_dict()` plus `describe()` as `message`.
-
-## Design decision
-
-**Issue stores `reporter_id`; the Reporter does not store a list of issues.** This models the 1:many relationship the way a foreign key works: the "many" side holds the reference. It avoids keeping two JSON files in sync, so creating an issue only writes to `issues.json`, and a reporter's issues can be found by filtering on `reporter_id`. The view also checks that the referenced reporter exists before saving.
-
-### TEST SAMPLES (TESTED LOCALLY)
+#### TEST SAMPLES (TESTED LOCALLY)
 
 1. ```curl -X POST 'http://127.0.0.1:8000/api/reporters/' -H 'Content-Type: application/json' -d '{"id":2,"name":"Ravi Kumar","email":"ravi@example.com","team":"frontend"}'```
 <img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/4ec299c6-476d-4903-9d63-266a1c0ae9ff" />
@@ -141,5 +129,17 @@ _Add at least one success and one failure screenshot here._
 
 9. ```curl -X GET 'http://127.0.0.1:8000/api/reporters/?id=99'```
 <img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/29627853-932b-4ceb-9b33-ebe778dc7fc6" />
+
+
+## OOP design
+
+- `BaseEntity` (abstract): declares abstract `validate()` and provides a shared `to_dict()`.
+- `Reporter` and `Issue` inherit from `BaseEntity` and implement their own `validate()`.
+- `CriticalIssue` and `LowPriorityIssue` subclass `Issue` and override `describe()` (method overriding). `POST /api/issues/` picks the class by `priority` (medium/high use the base `Issue`), calls `validate()`, then returns `to_dict()` plus `describe()` as `message`.
+
+## Design decision
+
+**Issue stores `reporter_id`; the Reporter does not store a list of issues.** This models the 1:many relationship the way a foreign key works: the "many" side holds the reference. It avoids keeping two JSON files in sync, so creating an issue only writes to `issues.json`, and a reporter's issues can be found by filtering on `reporter_id`. The view also checks that the referenced reporter exists before saving.
+
 
 
