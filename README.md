@@ -116,4 +116,22 @@ _Add at least one success and one failure screenshot here._
 ```curl -X POST 'http://127.0.0.1:8000/api/issues/' -H 'Content-Type: application/json' -d '{"id":1,"title":"Login button not working on mobile","description":"Users on iOS 17 cannot tap the login button","status":"open","priority":"critical","reporter_id":1}'```
 <img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/ed4da221-6193-48ee-94b6-9fe304eabdfc" />
 
+```curl -X POST 'http://127.0.0.1:8000/api/issues/' -H 'Content-Type: application/json' -d '{"id":2,"title":"Typo in footer","description":"Copyright year is wrong","status":"open","priority":"low","reporter_id":2}'```
+<img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/d5f8d163-26cb-4ea8-815b-4cd422ca5490" />
+
+```curl -X GET 'http://127.0.0.1:8000/api/issues/'```
+<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/ab56f113-95d0-4367-8897-3388a5f32506" />
+
+```curl -X POST 'http://127.0.0.1:8000/api/issues/' -H 'Content-Type: application/json' -d '{"id":4,"title":"","description":"x","status":"open","priority":"low","reporter_id":1}'```
+<img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/5973514b-0c88-4f8f-9367-d311e12d17a9" />
+
+```curl -X POST 'http://127.0.0.1:8000/api/issues/' -H 'Content-Type: application/json' -d '{"id":4,"title":"x","description":"x","status":"open","priority":"urgent","reporter_id":1}'```
+<img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/3e7ded40-0cef-4dd1-852a-42d54e6f95e8" />
+
+```curl -X GET 'http://127.0.0.1:8000/api/issues/?status=bogus'```
+<img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/dace6083-f53d-4ab9-bd83-b9584bc31cc6" />
+
+```curl -X GET 'http://127.0.0.1:8000/api/reporters/?id=99'```
+<img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/29627853-932b-4ceb-9b33-ebe778dc7fc6" />
+
 
