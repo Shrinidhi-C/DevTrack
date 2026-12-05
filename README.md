@@ -108,6 +108,12 @@ _Add at least one success and one failure screenshot here._
 ### TEST SAMPLES (TESTED LOCALLY)
 
 ```curl -X POST 'http://127.0.0.1:8000/api/reporters/' -H 'Content-Type: application/json' -d '{"id":2,"name":"Ravi Kumar","email":"ravi@example.com","team":"frontend"}'```
+<img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/4ec299c6-476d-4903-9d63-266a1c0ae9ff" />
 
-<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/4ec299c6-476d-4903-9d63-266a1c0ae9ff" />
+```curl -X GET 'http://127.0.0.1:8000/api/reporters/'```
+<img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/4b5c8915-e0ef-4b4b-90e7-002a263bb474" />
+
+```curl -X POST 'http://127.0.0.1:8000/api/issues/' -H 'Content-Type: application/json' -d '{"id":1,"title":"Login button not working on mobile","description":"Users on iOS 17 cannot tap the login button","status":"open","priority":"critical","reporter_id":1}'```
+<img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/ed4da221-6193-48ee-94b6-9fe304eabdfc" />
+
 
